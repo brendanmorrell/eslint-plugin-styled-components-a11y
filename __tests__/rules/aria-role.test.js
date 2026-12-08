@@ -5,7 +5,6 @@ const makeStyledTestCases = require('../utils/makeStyledTestCases');
 
 const expectedError = {
   message: 'Elements with ARIA roles must use a valid, non-abstract ARIA role.',
-  type: 'JSXAttribute',
 };
 
 const ruleName = 'aria-role';

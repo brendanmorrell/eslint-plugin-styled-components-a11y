@@ -1,10 +1,8 @@
 const mergeStyledAttrsWithNodeAttrs = require('../mergeStyledAttrsWithNodeAttrs');
 const getAsProp = require('../getAsProp');
-const { inspect } = require('util');
 
-module.exports = (context, styledComponents, rule, name) => ({
+module.exports = (context, styledComponents, rule) => ({
   JSXOpeningElement(node) {
-    const func = (inspectee) => name.includes('') && context.report(node, inspect(inspectee || node));
     try {
       let elementName = node.name.name;
 
@@ -39,12 +37,10 @@ module.exports = (context, styledComponents, rule, name) => ({
             }
 
             atr.loc = node.loc;
-            // Convert JSXMemberExpression to JSXIdentifier, so it'll be properly handled by eslint-plugin-jsx-a11y plugin
+            // Use a JSXIdentifier so the JSX a11y rule sees the underlying tag.
             atr.parent.name = {
               type: 'JSXIdentifier',
               name: asProp || tag,
-              start: nodeNameProperties.start,
-              end: nodeNameProperties.end,
               loc: nodeNameProperties.loc,
               range: nodeNameProperties.range,
               parent: nodeNameProperties.parent,
@@ -52,7 +48,7 @@ module.exports = (context, styledComponents, rule, name) => ({
             atr.parent.attributes = allAttrs;
             // if we haven't discovered what type of tag the component is based off, bail
             if (!(asProp || tag)) return;
-            rule.create(context).JSXAttribute(atr, func);
+            rule.create(context).JSXAttribute(atr);
           } finally {
             atr.loc = originalAtrLoc;
             atr.parent = originalParent;

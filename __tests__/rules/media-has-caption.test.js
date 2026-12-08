@@ -9,7 +9,7 @@ const makeStyledTestCases = require('../utils/makeStyledTestCases');
 const ruleName = 'media-has-caption';
 const rule = makeRule(ruleName);
 
-const expectedError = {};
+const expectedError = 'Media elements such as <audio> and <video> must have a <track> for captions.';
 
 // ## VALID
 // <audio><track kind="captions" {...props} /></audio>

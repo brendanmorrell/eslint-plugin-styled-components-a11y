@@ -11,7 +11,6 @@ const rule = makeRule(ruleName);
 
 const expectedError = {
   message: 'A control must be associated with a text label.',
-  type: 'JSXOpeningElement',
 };
 
 // ## VALID

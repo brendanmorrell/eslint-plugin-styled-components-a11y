@@ -1,3 +1,10 @@
+## Unreleased
+
+- Replace `eslint-plugin-jsx-a11y` with `eslint-plugin-jsx-a11y-x` and support ESLint `^9.15.0 || ^10.0.0`.
+- Require Node.js `^20.19.0 || ^22.13.0 || >=24`.
+- Remove the deprecated `accessible-emoji`, `label-has-for`, and `no-onchange` rules. Use `label-has-associated-control` for label associations.
+- Remove the `.eslintrc` presets and expose the flat presets as `configs.recommended` and `configs.strict`. Keep `flatConfigs` as a deprecated alias for compatibility.
+
 ## 2.2.1 (May 6th, 2025)
 
 - [Add types for flat config](https://github.com/brendanmorrell/eslint-plugin-styled-components-a11y/commit/3550795e2bafd9a06f40dfd3e66cdf14881a2dea)

@@ -54,19 +54,19 @@ const divMouseOutNoFocus = makeStyledTestCases({
   errors: [mouseOutError],
 });
 // <div onMouseOver={() => 0} {...props} />
-const divMouseOutNoFocusSpread = makeStyledTestCases({
+const divMouseOverNoFocusSpread = makeStyledTestCases({
   attrs: '{ onMouseOver:() => 0, ...props }',
   props: 'onMouseOver={() => 0} {...props}',
   errors: [mouseOverError],
 });
 // <div onMouseOut={() => 0} {...props} />
-const divMouseOverNoFocusSpread = makeStyledTestCases({
-  attrs: '{ onMouseOut:() => 0, props }',
-  props: 'onMouseOut={() => 0} {..props}',
+const divMouseOutNoFocusSpread = makeStyledTestCases({
+  attrs: '{ onMouseOut:() => 0, ...props }',
+  props: 'onMouseOut={() => 0} {...props}',
   errors: [mouseOutError],
 });
 
 ruleTester.run(ruleName, rule, {
   valid: [...divMouseOverFocus, ...divMouseOutBlur, ...divMouseOverFocuseSpread, ...divMouseOutBlurSpread],
-  invalid: [...divMouseOverNoFocus, ...divMouseOutNoFocus, ...divMouseOutNoFocusSpread, ...divMouseOutNoFocusSpread],
+  invalid: [...divMouseOverNoFocus, ...divMouseOutNoFocus, ...divMouseOverNoFocusSpread, ...divMouseOutNoFocusSpread],
 });

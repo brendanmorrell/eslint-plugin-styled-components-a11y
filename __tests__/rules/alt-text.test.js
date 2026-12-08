@@ -2,16 +2,15 @@ const { RuleTester } = require('eslint');
 const makeRule = require('../../src/utils/makeRule');
 const ruleTester = new RuleTester();
 const makeStyledTestCases = require('../utils/makeStyledTestCases');
+const uniqueStyledTestCases = require('../utils/uniqueStyledTestCases');
 
 const missingPropError = type => ({
   message: `${type} elements must have an alt prop, either with meaningful text, or an empty string for decorative images.`,
-  type: 'JSXOpeningElement',
 });
 
 const altValueError = type => ({
   message: `Invalid alt value for ${type}. \
 Use alt="" for presentational images.`,
-  type: 'JSXOpeningElement',
 });
 
 const ariaLabelValueError =
@@ -22,7 +21,6 @@ const ariaLabelledbyValueError =
 const preferAltError = {
   message:
     'Prefer alt="" over a presentational role. First rule of aria is to not use aria if it can be achieved via native HTML.',
-  type: 'JSXOpeningElement',
 };
 
 const objectError =
@@ -302,7 +300,7 @@ const inputTypeImagePropsSpread = makeStyledTestCases({
 });
 
 ruleTester.run(ruleName, rule, {
-  valid: [
+  valid: uniqueStyledTestCases([
     ...ImgAltStr,
     ...ImgAltStrProp,
     ...ImgAltProp,
@@ -334,7 +332,7 @@ ruleTester.run(ruleName, rule, {
     ...imgAltObjPropPlusStr,
     ...imgAriaLabelStr,
     ...imgAriaLabelByStr,
-  ],
+  ]),
   invalid: [
     ...imgNoAlt,
     ...imgSrcNoAlt,

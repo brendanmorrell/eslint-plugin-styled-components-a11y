@@ -1,10 +1,8 @@
 const mergeStyledAttrsWithNodeAttrs = require('../mergeStyledAttrsWithNodeAttrs');
 const getAsProp = require('../getAsProp');
-const { inspect } = require('util');
 
-module.exports = (context, styledComponents, rule, name) => ({
+module.exports = (context, styledComponents, rule) => ({
   JSXElement(node) {
-    const func = (inspectee) => name.includes('scope') && context.report(node, inspect(inspectee || node));
     try {
       let elementName = node.openingElement.name.name;
 
@@ -24,12 +22,10 @@ module.exports = (context, styledComponents, rule, name) => ({
           const asProp = getAsProp(allAttrs);
           node.openingElement.attributes = allAttrs;
 
-          // Convert JSXMemberExpression to JSXIdentifier, so it'll be properly handled by eslint-plugin-jsx-a11y plugin
+          // Use a JSXIdentifier so the JSX a11y rule sees the underlying tag.
           node.openingElement.name = {
             type: 'JSXIdentifier',
             name: asProp || tag,
-            start: originalNodeName.start,
-            end: originalNodeName.end,
             loc: originalNodeName.loc,
             range: originalNodeName.range,
             parent: originalNodeName.parent,

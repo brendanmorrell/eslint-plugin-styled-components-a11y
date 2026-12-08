@@ -5,13 +5,13 @@ const getSuggestion = require('../utils/getSuggestion.js');
 
 const ruleTester = new RuleTester();
 const makeStyledTestCases = require('../utils/makeStyledTestCases');
+const uniqueStyledTestCases = require('../utils/uniqueStyledTestCases');
 
 const ruleName = 'iframe-has-title';
 const rule = makeRule(ruleName);
 
 const expectedError = {
   message: '<iframe> elements must have a unique title property.',
-  type: 'JSXOpeningElement',
 };
 
 // ## VALID
@@ -90,7 +90,7 @@ const iframeEmptyTitleNumber = makeStyledTestCases({
 
 ruleTester.run(ruleName, rule, {
   valid: [...iframeTitle, ...iframeTitleVar],
-  invalid: [
+  invalid: uniqueStyledTestCases([
     ...emptyIframe,
     ...emptyIframeProps,
     ...iframeEmptyTitle,
@@ -100,5 +100,5 @@ ruleTester.run(ruleName, rule, {
     ...iframeEmptyTitleFalse,
     ...iframeEmptyTitleTrue,
     ...iframeEmptyTitleNumber,
-  ],
+  ]),
 });

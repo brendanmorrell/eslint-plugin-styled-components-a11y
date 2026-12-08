@@ -69,7 +69,7 @@ const articleTabIndexZeroNum = makeStyledTestCases({
 ruleTester.run(ruleName, rule, {
   valid: [
     ...div,
-    ...buttonTabIndexStr,
+    ...button,
     ...buttonTabIndexStr,
     ...buttonTabIndexNum,
     ...divTabIndexNegativeOne,

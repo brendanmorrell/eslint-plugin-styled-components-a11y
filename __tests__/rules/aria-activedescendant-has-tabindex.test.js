@@ -2,10 +2,10 @@ const { RuleTester } = require('eslint');
 const makeRule = require('../../src/utils/makeRule');
 const ruleTester = new RuleTester();
 const makeStyledTestCases = require('../utils/makeStyledTestCases');
+const uniqueStyledTestCases = require('../utils/uniqueStyledTestCases');
 
 const expectedError = {
   message: 'An element that manages focus with `aria-activedescendant` must have a tabindex',
-  type: 'JSXOpeningElement',
 };
 
 const ruleName = 'aria-activedescendant-has-tabindex';
@@ -101,7 +101,7 @@ const divAriaActiveDescendant = makeStyledTestCases({
 });
 
 ruleTester.run(ruleName, rule, {
-  valid: [
+  valid: uniqueStyledTestCases([
     ...CustomComponent,
     ...CustomComponentAriaActiveDescendantJsxVar,
     ...CustomComponentAriaActiveDescendantJsxVarTabIndex,
@@ -117,7 +117,7 @@ ruleTester.run(ruleName, rule, {
     ...divAriaActiveDescendantNegativeTabIndex,
     ...divAriaActiveDescendantNegativeTabIndexString,
     ...inputAriaActiveDescendantNegative,
-  ],
+  ]),
   invalid: [
     ...divAriaActiveDescendant,
   ],

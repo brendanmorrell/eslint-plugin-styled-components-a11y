@@ -1,11 +1,9 @@
 const mergeStyledAttrsWithNodeAttrs = require('../mergeStyledAttrsWithNodeAttrs');
 const getAsProp = require('../getAsProp');
 const mapChainExpressions = require('../mapChainExpressions');
-const { inspect } = require('util');
 
-module.exports = (context, styledComponents, rule, name) => ({
+module.exports = (context, styledComponents, rule) => ({
   JSXOpeningElement(node) {
-    const func = (inspectee) => name.includes('scope') && context.report(node, inspect(inspectee || node));
     try {
       let elementName = node.name.name;
 
@@ -25,14 +23,13 @@ module.exports = (context, styledComponents, rule, name) => ({
           const asProp = getAsProp(allAttrs);
           node.attributes = mapChainExpressions(allAttrs);
 
-          // Convert JSXMemberExpression to JSXIdentifier, so it'll be properly handled by eslint-plugin-jsx-a11y plugin
+          // Suggestions insert attributes after the name, including any TSX type arguments.
+          const nameEnd = node.typeArguments ?? node.typeParameters ?? originalNodeName;
           node.name = {
             type: 'JSXIdentifier',
             name: asProp || tag,
-            start: originalNodeName.start,
-            end: originalNodeName.end,
-            loc: originalNodeName.loc,
-            range: originalNodeName.range,
+            loc: { start: originalNodeName.loc.start, end: nameEnd.loc.end },
+            range: [originalNodeName.range[0], nameEnd.range[1]],
             parent: originalNodeName.parent,
           };
           // if we haven't discovered what type of tag the component is based off, bail
