@@ -9,7 +9,7 @@ const makeStyledTestCases = require('../utils/makeStyledTestCases');
 const ruleName = 'label-has-associated-control';
 const rule = makeRule(ruleName);
 
-const expectedError = 'A form label must be associated with a control.';
+const expectedError = 'A form label must either have a valid htmlFor attribute or a control as a descendant.';
 
 // ## VALID
 // <label>
@@ -39,11 +39,18 @@ const input = makeStyledTestCases({
 });
 
 // ## INVALID
-// <label {...props} />
+// <label />
+const labelWithoutText = makeStyledTestCases({
+  tag: 'label',
+  errors: ['A form label must have accessible text.'],
+});
+
+// <label {...props}>Surname</label>
 const labelSpreadProps = makeStyledTestCases({
   tag: 'label',
   props: '{ ...props }',
   attrs: '{ ...props }',
+  children: 'Surname',
   errors: [expectedError],
 });
 
@@ -58,5 +65,5 @@ const siblingInputLabel = makeStyledTestCases({
 
 ruleTester.run(ruleName, rule, {
   valid: [...labelInnerInput, ...labelHtmlFor, ...input],
-  invalid: [...labelSpreadProps, ...siblingInputLabel],
+  invalid: [...labelWithoutText, ...labelSpreadProps, ...siblingInputLabel],
 });

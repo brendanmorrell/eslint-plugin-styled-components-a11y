@@ -3,15 +3,18 @@ const makeRule = require('./utils/makeRule');
 
 /**
  * @typedef {Object} Rule
- * @property {string} meta - Metadata about the rule.
+ * @property {Object} meta - Metadata about the rule.
  * @property {Function} create - Function to create the rule.
  */
 
 /**
- * @typedef {Object} PluginBase
+ * @typedef {Object} Plugin
  * @property {Object} meta - Metadata about the plugin.
  * @property {string} meta.name - The name of the plugin.
  * @property {string} meta.version - The version of the plugin.
+ * @property {string} meta.namespace - The namespace used in configurations.
+ * @property {PluginConfigs} configs - The flat configurations provided by the plugin.
+ * @property {PluginConfigs} flatConfigs - Deprecated alias for configs.
  * @property {Object<string, Rule>} rules - The rules provided by the plugin.
  */
 
@@ -22,33 +25,27 @@ const makeRule = require('./utils/makeRule');
  */
 
 /**
- * @typedef {Object} Config
- * @property {string[]} plugins - List of plugins used in the configuration.
- * @property {string[]} extends - List of configurations to extend.
- * @property {ParserOptions} parserOptions - Parser options for the configuration.
- * @property {Object<string, string | [string, Object]>} rules - Rules defined in the configuration.
- */
-
-/**
  * @typedef {Object} FlatConfig
  * @property {string} name - The name of the configuration.
- * @property {Object<string, PluginBase>} plugins - The plugins used in the configuration.
+ * @property {Object<string, Plugin>} plugins - The plugins used in the configuration.
  * @property {Object} languageOptions - The language options for the configuration.
  * @property {ParserOptions} languageOptions.parserOptions - Parser options for the configuration.
  * @property {Object<string, string | [string, Object]>} rules - Rules defined in the configuration.
  */
 
 /**
- * @typedef {Object} ModuleExports
- * @property {PluginBase} meta - Metadata about the plugin.
- * @property {Object<string, Config>} configs - The configurations provided by the plugin.
- * @property {Object<string, FlatConfig>} flatConfigs - The flat configurations provided by the plugin.
+ * @typedef {{ recommended: FlatConfig, strict: FlatConfig }} PluginConfigs
  */
 
-const pluginBase = {
-  meta: { name, version },
+const namespace = 'styled-components-a11y';
+const configs = /** @type {PluginConfigs} */ ({});
+
+const plugin = {
+  meta: { name, version, namespace },
+  configs,
+  /** @deprecated Use `configs` instead. */
+  flatConfigs: configs,
   rules: {
-    'accessible-emoji': makeRule('accessible-emoji'),
     'alt-text': makeRule('alt-text'),
     'anchor-has-content': makeRule('anchor-has-content'),
     'anchor-is-valid': makeRule('anchor-is-valid'),
@@ -66,7 +63,6 @@ const pluginBase = {
     'img-redundant-alt': makeRule('img-redundant-alt'),
     'interactive-supports-focus': makeRule('interactive-supports-focus'),
     'label-has-associated-control': makeRule('label-has-associated-control'),
-    'label-has-for': makeRule('label-has-for'),
     lang: makeRule('lang'),
     'media-has-caption': makeRule('media-has-caption'),
     'mouse-events-have-key-events': makeRule('mouse-events-have-key-events'),
@@ -77,7 +73,6 @@ const pluginBase = {
     'no-noninteractive-element-interactions': makeRule('no-noninteractive-element-interactions'),
     'no-noninteractive-element-to-interactive-role': makeRule('no-noninteractive-element-to-interactive-role'),
     'no-noninteractive-tabindex': makeRule('no-noninteractive-tabindex'),
-    'no-onchange': makeRule('no-onchange'),
     'no-redundant-roles': makeRule('no-redundant-roles'),
     'no-static-element-interactions': makeRule('no-static-element-interactions'),
     'role-has-required-aria-props': makeRule('role-has-required-aria-props'),
@@ -87,17 +82,17 @@ const pluginBase = {
   },
 };
 
-const parserOptions = {
-  ecmaFeatures: {
-    jsx: true,
+const flatConfigBase = {
+  plugins: { [namespace]: plugin },
+  languageOptions: {
+    parserOptions: { ecmaFeatures: { jsx: true } },
   },
 };
 
-const configs = {
+Object.assign(configs, {
   recommended: {
-    plugins: ['styled-components-a11y'],
-    extends: ['plugin:jsx-a11y/recommended'],
-    parserOptions,
+    ...flatConfigBase,
+    name: 'styled-components-a11y/recommended',
     rules: {
       'styled-components-a11y/alt-text': 'error',
       'styled-components-a11y/anchor-has-content': 'error',
@@ -139,7 +134,6 @@ const configs = {
         },
       ],
       'styled-components-a11y/label-has-associated-control': 'error',
-      'styled-components-a11y/label-has-for': 'off',
       'styled-components-a11y/media-has-caption': 'error',
       'styled-components-a11y/mouse-events-have-key-events': 'error',
       // 'styled-components-a11y/no-access-key': 'error',
@@ -197,9 +191,8 @@ const configs = {
     },
   },
   strict: {
-    plugins: ['styled-components-a11y'],
-    extends: ['plugin:jsx-a11y/strict'],
-    parserOptions,
+    ...flatConfigBase,
+    name: 'styled-components-a11y/strict',
     rules: {
       'styled-components-a11y/alt-text': 'error',
       'styled-components-a11y/anchor-has-content': 'error',
@@ -250,7 +243,6 @@ const configs = {
           ],
         },
       ],
-      'styled-components-a11y/label-has-for': 'off',
       'styled-components-a11y/label-has-associated-control': 'error',
       'styled-components-a11y/media-has-caption': 'error',
       'styled-components-a11y/mouse-events-have-key-events': 'error',
@@ -276,26 +268,6 @@ const configs = {
       'styled-components-a11y/tabindex-no-positive': 'error',
     },
   },
-};
-
-const flatConfigBase = {
-  plugins: { 'styled-components-a11y': pluginBase },
-  languageOptions: { parserOptions },
-};
-
-module.exports = /** @type {ModuleExports} */ ({
-  ...pluginBase,
-  configs,
-  flatConfigs: {
-    recommended: {
-      ...flatConfigBase,
-      name: 'styled-components-a11y/recommended',
-      rules: configs.recommended.rules,
-    },
-    strict: {
-      ...flatConfigBase,
-      name: 'styled-components-a11y/strict',
-      rules: configs.strict.rules,
-    },
-  },
 });
+
+module.exports = plugin;

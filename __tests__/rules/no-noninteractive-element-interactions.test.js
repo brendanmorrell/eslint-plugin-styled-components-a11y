@@ -19,8 +19,8 @@ const divRoleButton = makeStyledTestCases({
 });
 // <div onClick={() => void 0} role="presentation" />
 const divRolePresentation = makeStyledTestCases({
-  props: 'onClick={() => void 0} role="button"',
-  attrs: "{ onClick:() => 0, role:'button' }",
+  props: 'onClick={() => void 0} role="presentation"',
+  attrs: "{ onClick:() => 0, role:'presentation' }",
 });
 // <input type="text" onClick={() => void 0} /> // Interactive element does not require role.
 const inputOnClick = makeStyledTestCases({

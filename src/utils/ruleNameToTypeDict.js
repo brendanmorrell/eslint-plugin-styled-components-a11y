@@ -1,5 +1,4 @@
 module.exports = {
-  'accessible-emoji': 'JSXOpeningElement',
   'anchor-has-content': 'JSXOpeningElement',
   'anchor-is-valid': 'JSXOpeningElement',
   'aria-activedescendant-has-tabindex': 'JSXOpeningElement',
@@ -16,7 +15,7 @@ module.exports = {
   'img-redundant-alt': 'JSXOpeningElement',
   'interactive-supports-focus': 'JSXOpeningElement',
   'label-has-associated-control': 'JSXElement',
-  'label-has-for': 'JSXOpeningElement',
+  lang: 'JSXAttribute',
   'media-has-caption': 'JSXElement',
   'mouse-events-have-key-events': 'JSXOpeningElement',
   'no-access-key': 'JSXOpeningElement',
@@ -26,7 +25,6 @@ module.exports = {
   'no-noninteractive-element-interactions': 'JSXOpeningElement',
   'no-noninteractive-element-to-interactive-role': 'JSXAttribute',
   'no-noninteractive-tabindex': 'JSXOpeningElement',
-  'no-onchange': 'JSXOpeningElement',
   'no-redundant-roles': 'JSXOpeningElement',
   'no-static-element-interactions': 'JSXOpeningElement',
   'role-has-required-aria-props': 'JSXAttribute',

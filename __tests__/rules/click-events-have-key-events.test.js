@@ -2,6 +2,7 @@ const { RuleTester } = require('eslint');
 const makeRule = require('../../src/utils/makeRule');
 const ruleTester = new RuleTester();
 const makeStyledTestCases = require('../utils/makeStyledTestCases');
+const uniqueStyledTestCases = require('../utils/uniqueStyledTestCases');
 const expectedError = {
   message: 'Visible, non-interactive elements with click handlers must have at least one keyboard listener.',
 };
@@ -205,7 +206,7 @@ const anchorClickTabIndex = makeStyledTestCases({
 });
 
 ruleTester.run(ruleName, rule, {
-  valid: [
+  valid: uniqueStyledTestCases([
     ...clickKeyDown,
     ...clickKeyUp,
     ...clickKeyPress,
@@ -227,7 +228,7 @@ ruleTester.run(ruleName, rule, {
     ...inputClickHidden,
     ...divClickPresentation,
     ...divClickRoleNone,
-  ],
+  ]),
   invalid: [
     ...divJustClick,
     ...divJustClickUndefinedRole,

@@ -5,7 +5,6 @@ const makeStyledTestCases = require('../utils/makeStyledTestCases');
 
 const expectedError = {
   message: 'Anchors must have content and the content must be accessible by a screen reader.',
-  tag: 'JSXOpeningElement',
 };
 const ruleName = 'anchor-has-content';
 const rule = makeRule(ruleName);

@@ -1,15 +1,29 @@
-const { rules } = require('eslint-plugin-jsx-a11y');
+const { rules } = require('eslint-plugin-jsx-a11y-x').default;
 const path = require('path');
 
-const collectStyledComponentData = require(process.env.NODE_ENV === 'test'
-  ? '../../lib/utils/collectStyledComponentData.js'
-  : './collectStyledComponentData');
-
+const collectStyledComponentData = require('./collectStyledComponentData');
 const ruleNameToTypeDict = require('./ruleNameToTypeDict');
 
 module.exports = (name) => ({
-  meta: rules[name]?.meta,
+  meta: rules[name].meta,
   create(context) {
+    const { settings } = context;
+    const legacySettings = settings['jsx-a11y'];
+    const jsxA11ySettings = settings['jsx-a11y-x'];
+    const ruleContext = legacySettings
+      ? Object.create(context, {
+          settings: {
+            value: {
+              ...settings,
+              'jsx-a11y-x': {
+                ...legacySettings,
+                ...jsxA11ySettings,
+                components: { ...legacySettings.components, ...jsxA11ySettings?.components },
+              },
+            },
+          },
+        })
+      : context;
     const nodeParserPath = path.join(__dirname, 'nodeParsers', ruleNameToTypeDict[name]);
     const rule = rules[name];
     const styledComponents = {};
@@ -21,10 +35,10 @@ module.exports = (name) => ({
     };
     const parsedElement = parserMapping[ruleNameToTypeDict[name]];
     return {
-      ...collectStyledComponentData(styledComponents, context, name),
+      ...collectStyledComponentData(styledComponents, ruleContext),
       [parsedElement]: (node) => nodesArray.push(node),
       'Program:exit': () => {
-        const parser = require(nodeParserPath)(context, styledComponents, rule, name);
+        const parser = require(nodeParserPath)(ruleContext, styledComponents, rule);
         nodesArray.forEach((node) => parser[parsedElement](node));
       },
     };

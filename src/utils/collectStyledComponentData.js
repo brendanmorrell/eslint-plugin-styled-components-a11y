@@ -45,22 +45,20 @@ const getAttrsType = (node) => {
     ? 'object'
     : '';
 };
-const { inspect } = require('util');
 const { __UNKNOWN_IDENTIFER__ } = require('./constants');
 
 /**
  *
  * @param {Record<string, {name: string; attrs: any[]; tag: string}>} styledComponentsDict
  * @param {import('eslint').Rule.RuleContext} context
- * @param {string} name
  * @returns {import('eslint').Rule.RuleListener}
  */
-module.exports = (styledComponentsDict, context, name) => {
+module.exports = (styledComponentsDict, context) => {
   /**
    * enable checking custom components
-   * @see https://github.com/jsx-eslint/eslint-plugin-jsx-a11y#usage
+   * @see https://github.com/eslint-community/eslint-plugin-jsx-a11y-x#usage
    */
-  const componentMap = context.settings?.['jsx-a11y']?.components ?? {};
+  const componentMap = context.settings['jsx-a11y-x']?.components ?? {};
 
   return {
     CallExpression: function CallExpression(node) {
@@ -159,8 +157,6 @@ module.exports = (styledComponentsDict, context, name) => {
       }
     },
     TaggedTemplateExpression(node) {
-      const func = (inspectee) =>
-        name.includes('html-has-lang') && context.report(node, `made it here: ${inspect(inspectee || node)}`);
       let scName = node.parent.id && node.parent.id.name;
 
       if (!scName) {

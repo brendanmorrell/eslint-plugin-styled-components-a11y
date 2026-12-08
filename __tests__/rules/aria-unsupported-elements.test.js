@@ -12,7 +12,6 @@ const rule = makeRule(ruleName);
 const errorMessage = invalidProp => ({
   message: `This element does not support ARIA roles, states and properties. \
 Try removing the prop '${invalidProp}'.`,
-  type: 'JSXOpeningElement',
 });
 
 // ##VALID

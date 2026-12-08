@@ -5,7 +5,6 @@ const makeStyledTestCases = require('../utils/makeStyledTestCases');
 
 const expectedError = {
   message: 'The scope prop can only be used on <th> elements.',
-  type: 'JSXAttribute',
 };
 const ruleName = 'scope';
 const rule = makeRule(ruleName);
